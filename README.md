@@ -1,8 +1,10 @@
-# Lời giải mẫu bài tập — TEE109 Tư duy tính toán và lập trình kỹ thuật
+# Bài giải mẫu thảm khảo — TEE109 Tư duy tính toán và lập trình kỹ thuật
+12-2026, Bài tập trong Bài giảng
 
-Lời giải mẫu cho **toàn bộ bài tập cuối sáu chương** của bài giảng TEE109
+Lời giải mẫu tham khảo cho **toàn bộ bài tập cuối chương** của bài giảng TEE109
 (Trường Đại học Kỹ thuật Công nghiệp Thái Nguyên). Tài liệu chỉ dùng nội bộ cho
 việc dạy và học học phần.
+GV: Nguyễn Văn Huy, huynguyen@tnut.edu.vn
 
 ## Mỗi bài gồm gì
 
