@@ -1,0 +1,30 @@
+{
+  "so_dong_hop_le": 17,
+  "so_dong_bi_loai": 3,
+  "thong_ke": {
+    "nhiet_do": {
+      "nho_nhat": 78.2,
+      "lon_nhat": 121.5,
+      "trung_binh": 89.906,
+      "vuot_nguong": 3,
+      "nguong": 95.0,
+      "don_vi": "do C"
+    },
+    "dong_dien": {
+      "nho_nhat": 45.0,
+      "lon_nhat": 76.0,
+      "trung_binh": 54.694,
+      "vuot_nguong": 5,
+      "nguong": 60.0,
+      "don_vi": "A"
+    },
+    "do_rung": {
+      "nho_nhat": 2.8,
+      "lon_nhat": 7.4,
+      "trung_binh": 4.859,
+      "vuot_nguong": 2,
+      "nguong": 7.1,
+      "don_vi": "mm/s"
+    }
+  }
+}
