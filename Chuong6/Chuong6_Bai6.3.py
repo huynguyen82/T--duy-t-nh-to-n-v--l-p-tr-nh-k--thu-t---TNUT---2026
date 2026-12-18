@@ -79,10 +79,10 @@ def tong_ket():
     return _dem['hong']
 
 
-HOP_DEN = [(0, False), (1, False), (4, False), (100, False), (9, False),
-           (25, False), (17, True), (97, True)]
-HOP_KINH = [(2, True),     # bien cua dieu kien x <= 2 (nhanh return som)
-            (3, True)]     # x nho nhat di vao vong for; vong lap chay 1 lan
+HOP_DEN = [[0, False], [1, False], [4, False], [100, False], [9, False],
+           [25, False], [17, True], [97, True]]
+HOP_KINH = [[2, True],     # bien cua dieu kien x <= 2 (nhanh return som)
+            [3, True]]     # x nho nhat di vao vong for; vong lap chay 1 lan
 
 
 def chay_bo(ten_bo, bo, ham):

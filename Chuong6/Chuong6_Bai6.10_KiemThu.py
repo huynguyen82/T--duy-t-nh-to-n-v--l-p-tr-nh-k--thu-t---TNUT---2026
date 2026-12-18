@@ -5,22 +5,9 @@ Chay    : python Chuong6_Bai6.10_KiemThu.py
 """
 
 
-import importlib.util
 import os
 
-
-def nap_module(ten_tep, ten_module='chuong_trinh'):
-    """Nap mot tep .py cung thu muc theo duong dan (ten tep co dau cham)."""
-    thu_muc = os.path.dirname(os.path.abspath(__file__)) \
-        if '__file__' in globals() else os.getcwd()
-    spec = importlib.util.spec_from_file_location(
-        ten_module, os.path.join(thu_muc, ten_tep))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-ct = nap_module('Chuong6_Bai6.10.py')
+import giam_sat_6_10 as ct
 
 
 import math
@@ -74,7 +61,6 @@ def tong_ket():
 
 
 def ghi(ten, noi_dung, che_do='w'):
-    os.makedirs('du_lieu', exist_ok=True)
     duong = os.path.join('du_lieu', ten)
     if che_do == 'wb':
         with open(duong, 'wb') as f:
@@ -117,7 +103,7 @@ def chay_tat_ca():
     kiem_tra_gay_loi('BIEN B12 thong_ke([]) -> AssertionError', ct.thong_ke,
                      AssertionError, [])
     kiem_tra('BIEN B9 dem rong', ct.dem_trang_thai([]),
-             dict.fromkeys(ct.TRANG_THAI, 0))
+             {'BINH THUONG': 0, 'THEO DOI': 0, 'CANH BAO': 0, 'SU CO': 0})
     kiem_tra('BIEN B10 ti le 0/0', ct.ti_le_loai(0, 0), 0.0)
     kiem_tra('ti le 17/3 = 15 %', ct.ti_le_loai(17, 3), 15.0)
     print('doc_so_lieu / main:')
@@ -131,25 +117,16 @@ def chay_tat_ca():
     kiem_tra('trung thoi diem bi loai',
              ct.doc_so_lieu(ghi('trung.csv', 'td\nt1;80;40;2\nt1;81;40;2\n'))[1][0][2],
              'trung thoi diem')
-    kiem_tra_gay_loi('tep khong ton tai -> LoiDuLieu', ct.doc_so_lieu,
-                     ct.LoiDuLieu, 'du_lieu/khong_co.csv')
-    kiem_tra_gay_loi('tep khong phai UTF-8 -> LoiDuLieu', ct.doc_so_lieu,
-                     ct.LoiDuLieu, ghi('nhi_phan.csv', b'\xff\xfe\x00\x81', 'wb'))
-    kiem_tra_gay_loi('ghi vao thu muc khong ton tai -> LoiDuLieu', ct.ghi_csv,
-                     ct.LoiDuLieu, 'khong_co_thu_muc/ra.csv', [])
-    loi = io.StringIO()
-    with contextlib.redirect_stderr(loi), contextlib.redirect_stdout(io.StringIO()):
-        ma = ct.main('du_lieu/khong_co.csv')
-    kiem_tra('main: tep khong ton tai -> ma thoat 1 + thong bao',
-             (ma, 'Khong tim thay' in loi.getvalue()), (1, True))
+    kiem_tra_gay_loi('tep khong ton tai -> FileNotFoundError', ct.doc_so_lieu,
+                     FileNotFoundError, 'du_lieu/khong_co.csv')
+    kiem_tra_gay_loi('tep khong phai UTF-8 -> UnicodeDecodeError', ct.doc_so_lieu,
+                     UnicodeDecodeError, ghi('nhi_phan.csv', b'\xff\xfe\x00\x81', 'wb'))
+    kiem_tra_gay_loi('ghi vao thu muc khong ton tai -> FileNotFoundError', ct.ghi_csv,
+                     FileNotFoundError, 'khong_co_thu_muc/ra.csv', [])
+    kiem_tra('main: tep khong ton tai -> tra ve 1',
+             ct.main('du_lieu/khong_co.csv'), 1)
     return tong_ket()
 
 
-import contextlib
-import io
-
-
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
     chay_tat_ca()

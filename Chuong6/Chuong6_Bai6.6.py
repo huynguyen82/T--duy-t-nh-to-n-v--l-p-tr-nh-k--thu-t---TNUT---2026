@@ -6,17 +6,19 @@ Chay    : python Chuong6_Bai6.6.py
 """
 
 
-BANG_TIET_DIEN = [(1.5, 18), (2.5, 24), (4, 31), (6, 39), (10, 54)]   # mm2, A
+BANG_TIET_DIEN = [[1.5, 18], [2.5, 24], [4, 31], [6, 39], [10, 54]]   # mm2, A
 
 
-def _la_so(x):
-    return isinstance(x, (int, float)) and not isinstance(x, bool)
+def la_so(x):
+    """Tra ve True neu x la so nguyen hoac so thuc (khong tinh True/False)."""
+    return type(x) == int or type(x) == float
 
 
 def trung_binh(ds):
     """Gia thiet: ds la danh sach so khong rong. Tra ve trung binh cong."""
     assert len(ds) > 0, 'trung_binh: ds khong duoc rong'
-    assert all(_la_so(x) for x in ds), 'trung_binh: moi phan tu cua ds phai la so'
+    for x in ds:
+        assert la_so(x), f'trung_binh: moi phan tu cua ds phai la so, gap {x}'
     return sum(ds) / len(ds)
 
 
@@ -36,7 +38,8 @@ def chuan_hoa(ds):
         kq = [0.0] * len(ds)
     else:
         kq = [(x - nho) / (lon - nho) for x in ds]
-    assert all(0.0 <= y <= 1.0 for y in kq), 'chuan_hoa: ket qua phai nam trong [0; 1]'
+    for y in kq:                                       # hau dieu kien
+        assert 0.0 <= y <= 1.0, f'chuan_hoa: ket qua {y} nam ngoai [0; 1]'
     return kq
 
 
@@ -44,7 +47,7 @@ def chon_tiet_dien(i_lv):
     """Gia thiet: i_lv la so duong (A).
        Tra ve tiet dien nho nhat (mm2) co dong cho phep >= i_lv; None neu
        i_lv > 54 A."""
-    assert _la_so(i_lv), f'chon_tiet_dien: i_lv phai la so, nhan {type(i_lv).__name__}'
+    assert la_so(i_lv), f'chon_tiet_dien: i_lv phai la so, nhan {type(i_lv)}'
     assert i_lv > 0, f'chon_tiet_dien: i_lv phai duong, nhan {i_lv}'
     for tiet_dien, i_cho_phep in BANG_TIET_DIEN:
         if i_cho_phep >= i_lv:
@@ -124,10 +127,18 @@ def chay_kiem_thu():
     return tong_ket()
 
 
+def thu(mo_ta, ham, doi_so):
+    """Hieu ung phu: goi ham(doi_so) va in ket qua hoac ngoai le."""
+    try:
+        print(f'  {mo_ta:<22} -> {ham(doi_so)}')
+    except Exception as e:
+        print(f'  {mo_ta:<22} -> {type(e).__name__}: {e}')
+
+
 if __name__ == '__main__':
     chay_kiem_thu()
-    print('__debug__ =', __debug__, '| chon_tiet_dien(-5) ->', end=' ')
-    try:
-        print(chon_tiet_dien(-5))
-    except AssertionError as e:
-        print('AssertionError:', e)
+    print()
+    print('Goi truc tiep voi dau vao vi pham gia thiet:')
+    thu('trung_binh([])', trung_binh, [])
+    thu('chon_tiet_dien(-5)', chon_tiet_dien, -5)
+    thu("chon_tiet_dien('20')", chon_tiet_dien, '20')

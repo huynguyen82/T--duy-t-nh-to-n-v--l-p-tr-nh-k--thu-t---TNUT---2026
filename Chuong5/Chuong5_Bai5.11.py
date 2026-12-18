@@ -10,37 +10,51 @@ import math
 import hinh_hoc
 
 
-_ket_qua = {'dat': 0, 'hong': 0}
+dem_ca = [0, 0]                 # [so ca DAT, so ca HONG]
 
 
 def kiem_tra(mo_ta, thuc_te, mong_doi):
-    """Hieu ung phu: in DAT/HONG cho mot ca kiem thu va cap nhat bo dem."""
+    """In DAT/HONG cho mot ca kiem thu (khuon mau muc 4.6.3)."""
     if thuc_te == mong_doi:
-        _ket_qua['dat'] += 1
-        print(f'  DAT  | {mo_ta}')
+        dem_ca[0] = dem_ca[0] + 1
+        print(f'DAT  : {mo_ta}')
     else:
-        _ket_qua['hong'] += 1
-        print(f'  HONG | {mo_ta}: nhan {thuc_te!r}, cho doi {mong_doi!r}')
+        dem_ca[1] = dem_ca[1] + 1
+        print(f'HONG : {mo_ta} -> nhan {thuc_te}, cho doi {mong_doi}')
 
 
 def tong_ket():
-    """In tong so ca dat / hong va tra ve so ca hong."""
-    print(f"Tong ket: {_ket_qua['dat']} dat, {_ket_qua['hong']} hong.")
-    return _ket_qua['hong']
+    """In tong so ca dat / hong; tra ve so ca hong."""
+    print(f'Tong ket: {dem_ca[0]} dat, {dem_ca[1]} hong.')
+    return dem_ca[1]
 
 
 def kiem_thu_hinh_hoc():
-    _ket_qua['dat'] = _ket_qua['hong'] = 0
-    for ten, ham, r1 in (('dien_tich_tron', hinh_hoc.dien_tich_tron, math.pi),
-                         ('chu_vi_tron', hinh_hoc.chu_vi_tron, 2 * math.pi),
-                         ('the_tich_cau', hinh_hoc.the_tich_cau, 4 / 3 * math.pi)):
-        kiem_tra(f'{ten}(0) = 0', ham(0), 0.0)
-        kiem_tra(f'{ten}(1)', math.isclose(ham(1), r1), True)
-        try:
-            ham(-1)
-            kiem_tra(f'{ten}(-1) gay ValueError', 'khong loi', 'ValueError')
-        except ValueError:
-            kiem_tra(f'{ten}(-1) gay ValueError', 'ValueError', 'ValueError')
+    dem_ca[0] = dem_ca[1] = 0
+    kiem_tra('dien_tich_tron(0) = 0', hinh_hoc.dien_tich_tron(0), 0.0)
+    kiem_tra('dien_tich_tron(1) = pi',
+             math.isclose(hinh_hoc.dien_tich_tron(1), math.pi), True)
+    kiem_tra('chu_vi_tron(0) = 0', hinh_hoc.chu_vi_tron(0), 0.0)
+    kiem_tra('chu_vi_tron(1) = 2 pi',
+             math.isclose(hinh_hoc.chu_vi_tron(1), 2 * math.pi), True)
+    kiem_tra('the_tich_cau(0) = 0', hinh_hoc.the_tich_cau(0), 0.0)
+    kiem_tra('the_tich_cau(1) = 4/3 pi',
+             math.isclose(hinh_hoc.the_tich_cau(1), 4 / 3 * math.pi), True)
+    try:
+        hinh_hoc.dien_tich_tron(-1)
+        kiem_tra('dien_tich_tron(-1) gay ValueError', 'khong loi', 'ValueError')
+    except ValueError:
+        kiem_tra('dien_tich_tron(-1) gay ValueError', 'ValueError', 'ValueError')
+    try:
+        hinh_hoc.chu_vi_tron(-1)
+        kiem_tra('chu_vi_tron(-1) gay ValueError', 'khong loi', 'ValueError')
+    except ValueError:
+        kiem_tra('chu_vi_tron(-1) gay ValueError', 'ValueError', 'ValueError')
+    try:
+        hinh_hoc.the_tich_cau(-1)
+        kiem_tra('the_tich_cau(-1) gay ValueError', 'khong loi', 'ValueError')
+    except ValueError:
+        kiem_tra('the_tich_cau(-1) gay ValueError', 'ValueError', 'ValueError')
     kiem_tra('the_tich_tru(0, 5) = 0', hinh_hoc.the_tich_tru(0, 5), 0.0)
     kiem_tra('the_tich_tru(1, 2) = 2 pi',
              math.isclose(hinh_hoc.the_tich_tru(1, 2), 2 * math.pi), True)

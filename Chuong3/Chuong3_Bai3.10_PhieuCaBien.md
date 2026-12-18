@@ -2,7 +2,7 @@
 
 *Lời giải mẫu — học phần TEE109. Bài không yêu cầu chạy chương trình.*
 
-**Chương trình:** `Chuong3_Bai3.10.py`, hàm `phan_loai(t, i, v)` với
+**Chương trình:** `Chuong3_Bai3.10.py`, khối phân loại `if-elif-else` với
 I_dm = 50 A. Kết quả thực tế là kết quả chạy chương trình.
 
 | Ca | T (°C) | I (A) | V (mm/s) | Kết quả dự kiến | Kết quả thực tế | Đạt? |
@@ -21,5 +21,5 @@ I_dm = 50 A. Kết quả thực tế là kết quả chạy chương trình.
   số thực; ca này xác nhận phép so sánh cho kết quả đúng (với hệ số 1,2 thì
   `1.2 * 50 == 60.0`; với hệ số 1,1 thì không — xem bài 2.10, thí nghiệm 1).
 
-**Kết luận:** hai ca đạt. Bộ kiểm thử đầy đủ cho `phan_loai` (ba ca cho mỗi
-ngưỡng: dưới, bằng, trên) được xây dựng ở bài 4.7.
+**Kết luận:** hai ca đạt. Bộ kiểm thử đầy đủ cho khối phân loại (ba ca cho mỗi
+ngưỡng: dưới, bằng, trên) được xây dựng ở bài 4.7, khi khối này đã thành hàm.

@@ -1,7 +1,7 @@
 """Bai 5.18 - Gop cac tep do_nhiet_<ma>.csv trong mot thu muc, in bang tong hop.
 
 Dau vao : du_lieu/nhieu_tep/
-Chay    : python Chuong5_Bai5.18.py [thu_muc]
+Chay    : python Chuong5_Bai5.18.py   (Enter de dung thu muc mac dinh)
 """
 
 
@@ -94,7 +94,8 @@ def in_bao_cao(du_lieu, nhat_ky, nguong):
             print(f'  dong {so_dong:>4}: {ly_do:<22} | {noi_dung}')
 
 
-TIEN_TO, HAU_TO = 'do_nhiet_', '.csv'
+TIEN_TO = 'do_nhiet_'
+HAU_TO = '.csv'
 
 
 def tim_tep(thu_muc):
@@ -113,17 +114,20 @@ def tong_hop(thu_muc, nguong=85.0):
     bang = []
     for ma, duong in tim_tep(thu_muc):
         du_lieu, nhat_ky = doc_tep(duong)
-        gt = [v for _, v in du_lieu]
-        bang.append({'ma': ma, 'hop_le': len(gt), 'bi_loai': len(nhat_ky),
-                     'trung_binh': sum(gt) / len(gt) if gt else None,
-                     'lon_nhat': max(gt) if gt else None,
-                     'vuot_nguong': sum(1 for v in gt if v > nguong)})
+        gt = [gia_tri for thoi_diem, gia_tri in du_lieu]
+        dong = {'ma': ma, 'hop_le': len(gt), 'bi_loai': len(nhat_ky),
+                'trung_binh': None, 'lon_nhat': None,
+                'vuot_nguong': len([x for x in gt if x > nguong])}
+        if len(gt) > 0:
+            dong['trung_binh'] = sum(gt) / len(gt)
+            dong['lon_nhat'] = max(gt)
+        bang.append(dong)
     return bang
 
 
 def in_bang(bang):
     """Hieu ung phu: in bang tong hop."""
-    if not bang:
+    if len(bang) == 0:
         print('Khong co tep nao khop mau do_nhiet_<ma>.csv')
         return
     print(f"{'Ma':<6}{'Hop le':>7}{'Bi loai':>8}{'TB (C)':>9}{'Max (C)':>9}{'Vuot':>6}")
@@ -135,8 +139,7 @@ def in_bang(bang):
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-    import sys
-    thu_muc = sys.argv[1] if len(sys.argv) > 1 else os.path.join('du_lieu', 'nhieu_tep')
+    thu_muc = input('Thu muc so lieu (Enter = du_lieu/nhieu_tep): ').strip()
+    if thu_muc == '':
+        thu_muc = os.path.join('du_lieu', 'nhieu_tep')
     in_bang(tong_hop(thu_muc))

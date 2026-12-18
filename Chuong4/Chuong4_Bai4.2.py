@@ -13,24 +13,24 @@ def co_chua(s1, s2):
     return s1 in s2 or s2 in s1
 
 
-CA_KIEM_THU = [('abc', 'b', True), ('b', 'abc', True), ('abc', 'xyz', False),
-               ('abc', '', True), ('', '', True)]
+CA_KIEM_THU = [['abc', 'b', True], ['b', 'abc', True], ['abc', 'xyz', False],
+               ['abc', '', True], ['', '', True]]
 
 
 def kiem_thu_co_chua():
     """Chay moi ca trong CA_KIEM_THU; in DAT/HONG; tra ve so ca hong."""
     hong = 0
-    for so, (s1, s2, mong_doi) in enumerate(CA_KIEM_THU, start=1):
+    for so, ca in enumerate(CA_KIEM_THU, start=1):
+        s1, s2, mong_doi = ca
         thuc_te = co_chua(s1, s2)
         if thuc_te == mong_doi:
-            print(f'Ca {so}: DAT  co_chua({s1!r}, {s2!r}) = {thuc_te}')
+            print(f"Ca {so}: DAT  co_chua('{s1}', '{s2}') = {thuc_te}")
         else:
             hong += 1
-            print(f'Ca {so}: HONG co_chua({s1!r}, {s2!r}) = {thuc_te},'
+            print(f"Ca {so}: HONG co_chua('{s1}', '{s2}') = {thuc_te},"
                   f' cho doi {mong_doi}')
     print(f'{len(CA_KIEM_THU) - hong}/{len(CA_KIEM_THU)} ca dat')
     return hong
 
 
-if __name__ == '__main__':
-    kiem_thu_co_chua()
+kiem_thu_co_chua()

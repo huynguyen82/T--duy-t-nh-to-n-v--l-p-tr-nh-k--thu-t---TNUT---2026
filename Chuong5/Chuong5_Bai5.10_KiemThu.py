@@ -1,65 +1,51 @@
-"""Bai 5.10 (TL3) - Bo kiem thu cho Chuong5_Bai5.10.py (co kiem tra khong sua
-du lieu vao bang copy.deepcopy).
+"""Bai 5.10 (TL3) - Bo kiem thu cho module cau_truc_dc01.py (co kiem tra khong
+sua du lieu vao bang copy.deepcopy).
 
-Chay    : python Chuong5_Bai5.10_KiemThu.py
+Chay    : python Chuong5_Bai5.10_KiemThu.py  (cung thu muc voi cau_truc_dc01.py)
 """
-
-
-import importlib.util
-import os
-
-
-def nap_module(ten_tep):
-    """Nap mot tep .py cung thu muc theo duong dan (ten tep co dau cham)."""
-    thu_muc = os.path.dirname(os.path.abspath(__file__)) \
-        if '__file__' in globals() else os.getcwd()
-    spec = importlib.util.spec_from_file_location(
-        'chuong_trinh', os.path.join(thu_muc, ten_tep))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 import copy
 
-ct = nap_module('Chuong5_Bai5.10.py')
+import cau_truc_dc01 as ct
 
 
-_ket_qua = {'dat': 0, 'hong': 0}
+dem_ca = [0, 0]                 # [so ca DAT, so ca HONG]
 
 
 def kiem_tra(mo_ta, thuc_te, mong_doi):
-    """Hieu ung phu: in DAT/HONG cho mot ca kiem thu va cap nhat bo dem."""
+    """In DAT/HONG cho mot ca kiem thu (khuon mau muc 4.6.3)."""
     if thuc_te == mong_doi:
-        _ket_qua['dat'] += 1
-        print(f'  DAT  | {mo_ta}')
+        dem_ca[0] = dem_ca[0] + 1
+        print(f'DAT  : {mo_ta}')
     else:
-        _ket_qua['hong'] += 1
-        print(f'  HONG | {mo_ta}: nhan {thuc_te!r}, cho doi {mong_doi!r}')
+        dem_ca[1] = dem_ca[1] + 1
+        print(f'HONG : {mo_ta} -> nhan {thuc_te}, cho doi {mong_doi}')
 
 
 def tong_ket():
-    """In tong so ca dat / hong va tra ve so ca hong."""
-    print(f"Tong ket: {_ket_qua['dat']} dat, {_ket_qua['hong']} hong.")
-    return _ket_qua['hong']
+    """In tong so ca dat / hong; tra ve so ca hong."""
+    print(f'Tong ket: {dem_ca[0]} dat, {dem_ca[1]} hong.')
+    return dem_ca[1]
 
 
 def chay_tat_ca():
-    _ket_qua['dat'] = _ket_qua['hong'] = 0
+    dem_ca[0] = dem_ca[1] = 0
     print('phan_loai (i_dm theo thiet bi):')
     kiem_tra('DC-01 I = 60 = 1.2*50', ct.phan_loai(70, 60, 2, 50), 'BINH THUONG')
     kiem_tra('DC-02 I = 25 > 1.2*20', ct.phan_loai(70, 25, 2, 20), 'CANH BAO')
     kiem_tra('BIEN DC-02 I = 30 = 1.5*20', ct.phan_loai(70, 30, 2, 20),
              'CANH BAO')
+    nguong_moi = copy.deepcopy(ct.NGUONG)
+    nguong_moi['t_theo_doi'] = 90
     kiem_tra('nguong thay doi qua tu dien',
-             ct.phan_loai(85, 10, 2, 20, {**ct.NGUONG, 't_theo_doi': 90}),
-             'BINH THUONG')
+             ct.phan_loai(85, 10, 2, 20, nguong_moi), 'BINH THUONG')
     print('thong_ke / gia_tri:')
     kiem_tra('BIEN rong', ct.thong_ke([]), None)
     kiem_tra('gia tri DC-02', ct.gia_tri(ct.DANH_MUC['DC-02']['so_do']['nhiet_do']),
              [70.0, 82.0])
     print('trang_thai_thiet_bi:')
-    kiem_tra('DC-01', [tt for _, tt in ct.trang_thai_thiet_bi(ct.DANH_MUC['DC-01'])],
+    kiem_tra('DC-01', [tt for td, tt in ct.trang_thai_thiet_bi(ct.DANH_MUC['DC-01'])],
              ['BINH THUONG', 'THEO DOI', 'CANH BAO', 'CANH BAO', 'SU CO'])
     kiem_tra('BIEN thiet bi khong co lan do',
              ct.trang_thai_thiet_bi({'i_dm': 10, 'so_do': {

@@ -1,11 +1,9 @@
 """Bai 6.7 - Chuong trinh thong ke va phan loai so do DA SUA nam loi
 (ban goc: san_loi_ban_goc.py; kiem thu: Chuong6_Bai6.7_KiemThu.py).
 
-Chay    : python Chuong6_Bai6.7.py [tep_so_lieu]
+Chay    : python Chuong6_Bai6.7.py   (Enter de dung tep mau)
 """
 
-
-import os
 
 NGUONG = 85.0
 
@@ -20,7 +18,7 @@ def doc_du_lieu(ten_tep, nhat_ky=None):
     with open(ten_tep, encoding='utf-8') as f:                 # loi 1
         for so_dong, dong in enumerate(f, start=1):
             dong = dong.strip()
-            if not dong:
+            if dong == '':
                 continue
             try:
                 du_lieu.append(float(dong.replace(',', '.')))
@@ -32,7 +30,7 @@ def doc_du_lieu(ten_tep, nhat_ky=None):
 
 def thong_ke(du_lieu):
     """Tra ve (trung_binh, lon_nhat); (None, None) neu du_lieu rong."""
-    if not du_lieu:                                             # loi 4
+    if len(du_lieu) == 0:                                       # loi 4
         return None, None
     tong = 0
     lon_nhat = du_lieu[0]                                       # loi 3
@@ -54,20 +52,20 @@ def phan_loai(gia_tri):
 
 
 def chay(ten_tep):
-    """Hieu ung phu: in trung binh, lon nhat va so gia tri khong vuot nguong."""
+    """Hieu ung phu: in trung binh, lon nhat va so gia tri khong vuot nguong.
+       Tra ve: so gia tri khong vuot nguong."""
     du_lieu = doc_du_lieu(ten_tep)
     tb, max_ = thong_ke(du_lieu)
     print('Trung binh:', tb)
     print('Lon nhat:', max_)
     con_lai = [v for v in du_lieu if phan_loai(v) != 'VUOT']   # loi 5
     print('Con lai:', len(con_lai))
+    return len(con_lai)
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-    import sys
-    if len(sys.argv) > 1:
-        chay(sys.argv[1])
-    else:
-        print(thong_ke([10.0, 1.0, 1.0]), thong_ke([-4.0, -9.0]), thong_ke([]))
+    print(thong_ke([10.0, 1.0, 1.0]), thong_ke([-4.0, -9.0]), thong_ke([]))
+    ten_tep = input('Tep so lieu (Enter = du_lieu/so_lieu_6_7.txt): ').strip()
+    if ten_tep == '':
+        ten_tep = 'du_lieu/so_lieu_6_7.txt'
+    chay(ten_tep)

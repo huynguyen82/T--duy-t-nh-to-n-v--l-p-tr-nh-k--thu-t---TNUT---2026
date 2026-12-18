@@ -5,30 +5,36 @@ Chay    : python Chuong6_Bai6.4.py  (chay bo kiem thu roi cho nhap thu)
 """
 
 
-def nhap_so_trong_doan(loi_nhac, a, b, nhap=input, bao=print):
+def nhap_so_trong_doan(loi_nhac, a, b, dau_vao=None, nhat_ky=None):
     """Gia thiet: a <= b.
-       Lap lai: goi nhap(loi_nhac) cho toi khi nhan duoc chuoi doi duoc sang
-       so thuc nam trong [a, b]; moi lan sai goi bao(thong_bao) voi thong bao
-       rieng cho loi 'khong phai so' va loi 'ngoai doan'.
+       Lap lai viec hoi cho toi khi nhan duoc chuoi doi duoc sang so thuc
+       nam trong [a, b]; moi lan sai in mot thong bao rieng cho loi
+       'khong phai so' va loi 'ngoai doan'.
+       dau_vao: None -> hoi bang input; danh sach -> lay lan luot pop(0).
+       nhat_ky: None -> chi in; danh sach -> them tung thong bao loi vao.
        Tra ve: so thuc hop le (float)."""
     while True:
-        chuoi = nhap(loi_nhac).strip().replace(',', '.')
+        if dau_vao is None:
+            chuoi = input(loi_nhac)
+        else:
+            chuoi = dau_vao.pop(0)
+            print(loi_nhac + chuoi)          # in lai de thay nhu nguoi go
+        chuoi = chuoi.strip().replace(',', '.')
         try:
             x = float(chuoi)
         except ValueError:
-            bao(f'"{chuoi}" khong phai la so. Hay nhap lai.')
+            thong_bao = f'"{chuoi}" khong phai la so. Hay nhap lai.'
+            print(thong_bao)
+            if nhat_ky is not None:
+                nhat_ky.append(thong_bao)
             continue
         if not a <= x <= b:
-            bao(f'{x:g} nam ngoai doan [{a:g}, {b:g}]. Hay nhap lai.')
+            thong_bao = f'{x:g} nam ngoai doan [{a:g}, {b:g}]. Hay nhap lai.'
+            print(thong_bao)
+            if nhat_ky is not None:
+                nhat_ky.append(thong_bao)
             continue
         return x
-
-
-def mo_phong(cac_dau_vao):
-    """Tra ve (ham_nhap_gia, danh_sach_thong_bao) de kiem thu."""
-    con_lai = iter(cac_dau_vao)
-    thong_bao = []
-    return (lambda loi_nhac: next(con_lai)), thong_bao.append, thong_bao
 
 
 import math
@@ -81,22 +87,28 @@ def tong_ket():
     return _dem['hong']
 
 
+CA_KIEM_THU = [
+    # [danh sach go vao, ket qua mong doi, so lan bao loi]
+    [['abc', '-5', '7'], 7.0, 2],          # ca cua de
+    [['0'], 0.0, 0],                       # BIEN x = a
+    [['10'], 10.0, 0],                     # BIEN x = b
+    [['10.001', '9,5'], 9.5, 1],           # ngay tren b; dau phay
+    [['', 'nan', 'inf', ' 3 '], 3.0, 3],   # ba dau vao "gan nhu so"
+]
+
+
 def chay_kiem_thu():
     dat_lai()
-    for dau_vao, mong_doi, so_loi in (
-            (['abc', '-5', '7'], 7.0, 2),       # ca cua de
-            (['0'], 0.0, 0),                    # BIEN x = a
-            (['10'], 10.0, 0),                  # BIEN x = b
-            (['10.001', '9,5'], 9.5, 1),        # ngay tren b; dau phay
-            (['', 'nan', 'inf', ' 3 '], 3.0, 3)):
-        nhap, ghi, tb = mo_phong(dau_vao)
-        kq = nhap_so_trong_doan('So: ', 0, 10, nhap, ghi)
-        kiem_tra(f'{dau_vao} -> {mong_doi}', kq, mong_doi)
-        kiem_tra(f'{dau_vao}: {so_loi} lan bao loi', len(tb), so_loi)
-    nhap, ghi, tb = mo_phong(['abc', '-5', '7'])
-    nhap_so_trong_doan('So: ', 0, 10, nhap, ghi)
-    kiem_tra('thong bao 1 la loi khong phai so', 'khong phai la so' in tb[0], True)
-    kiem_tra('thong bao 2 la loi ngoai doan', 'ngoai doan' in tb[1], True)
+    for dau_vao, mong_doi, so_loi in CA_KIEM_THU:
+        mo_ta = str(dau_vao)              # ghi lai truoc khi pop lam rong
+        nhat_ky = []
+        kq = nhap_so_trong_doan('So: ', 0, 10, dau_vao.copy(), nhat_ky)
+        kiem_tra(f'{mo_ta} -> {mong_doi}', kq, mong_doi)
+        kiem_tra(f'{mo_ta}: {so_loi} lan bao loi', len(nhat_ky), so_loi)
+    nhat_ky = []
+    nhap_so_trong_doan('So: ', 0, 10, ['abc', '-5', '7'], nhat_ky)
+    kiem_tra('thong bao 1 la loi khong phai so', 'khong phai la so' in nhat_ky[0], True)
+    kiem_tra('thong bao 2 la loi ngoai doan', 'ngoai doan' in nhat_ky[1], True)
     return tong_ket()
 
 
@@ -105,5 +117,5 @@ if __name__ == '__main__':
     try:
         x = nhap_so_trong_doan('Nhap he so cong suat cos phi [0; 1]: ', 0, 1)
         print('Da nhan:', x)
-    except (EOFError, StopIteration):
+    except EOFError:
         print('(Khong co ban phim - bo qua phan nhap thu)')

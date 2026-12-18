@@ -5,39 +5,85 @@ Chay    : python Chuong6_Bai6.18.py
 """
 
 
-import traceback
-
-THI_NGHIEM = [
-    # (ma gay loi, ma thi nghiem xac nhan, gia thuyet cua minh)
-    ("diem = [9.5, 8.0]\ndiem = diem.sort()\ndiem[0]",
-     "diem = [9.5, 8.0]\nprint('sort() tra ve:', diem.sort(), '| diem sau sort:', diem)",
-     'sort() sap xep tai cho va tra ve None, nen diem bi gan None'),
-    ("dem = 0\ndef tang():\n    dem += 1\ntang()",
-     "dem = 0\ndef tang():\n    global dem\n    dem += 1\ntang()\nprint('voi global: dem =', dem)",
-     'phep gan trong ham bien dem thanh bien cuc bo; doc truoc khi gan'),
-    ("float('97,8')",
-     "print(float('97,8'.replace(',', '.')), '| float(\"97.8\") hop le')",
-     'float chi nhan dau cham thap phan'),
-    ("du_lieu = []\ntong = 0\nfor i in range(1, len(du_lieu)):\n    tong += du_lieu[i]\ntong / len(du_lieu)",
-     "du_lieu = []\nprint('len(du_lieu) =', len(du_lieu), '-> chia cho 0; vong lap khong chay lan nao')",
-     'danh sach rong nen len = 0'),
-    ("ds = [1, 2, 3]\nfor i in range(len(ds) + 1):\n    ds[i]",
-     "ds = [1, 2, 3]\nprint('chi so hop le:', list(range(len(ds))), '| range(len+1):', list(range(len(ds) + 1)))",
-     'chi so cuoi bang len(ds), vuot qua chi so lon nhat len(ds) - 1'),
-]
+def loi_1():
+    diem = [9.5, 8.0]
+    diem = diem.sort()
+    return diem[0]
 
 
-def dong_cuoi_vet(ma):
-    """Chay ma; tra ve dong cuoi cua vet ngan xep (hoac 'khong loi')."""
+def tn_1():
+    diem = [9.5, 8.0]
+    print('sort() tra ve:', diem.sort(), '| diem sau sort:', diem)
+
+
+dem = 0
+
+
+def tang():
+    dem += 1
+
+
+def loi_2():
+    tang()
+
+
+def tang_global():
+    global dem
+    dem += 1
+
+
+def tn_2():
+    tang_global()
+    print('voi global: dem =', dem)
+
+
+def loi_3():
+    return float('97,8')
+
+
+def tn_3():
+    print(float('97,8'.replace(',', '.')), '| float("97.8") hop le')
+
+
+def loi_4():
+    du_lieu = []
+    tong = 0
+    for i in range(1, len(du_lieu)):
+        tong += du_lieu[i]
+    return tong / len(du_lieu)
+
+
+def tn_4():
+    du_lieu = []
+    print('len(du_lieu) =', len(du_lieu), '-> chia cho 0; vong lap khong chay lan nao')
+
+
+def loi_5():
+    ds = [1, 2, 3]
+    for i in range(len(ds) + 1):
+        ds[i]
+
+
+def tn_5():
+    ds = [1, 2, 3]
+    print('chi so hop le:', list(range(len(ds))),
+          '| range(len + 1):', list(range(len(ds) + 1)))
+
+
+def dong_cuoi_vet(ham):
+    """Goi ham(); tra ve '<LoaiLoi>: <thong diep>' - dung bang dong cuoi cua vet
+       ngan xep - hoac 'khong loi'."""
     try:
-        exec(ma, {})
-    except Exception:
-        return traceback.format_exc().strip().splitlines()[-1]
+        ham()
+    except Exception as e:
+        return f'{type(e).__name__}: {e}'
     return 'khong loi'
 
 
 if __name__ == '__main__':
-    for so, (ma, xac_nhan, gia_thuyet) in enumerate(THI_NGHIEM, 1):
-        print(f'Loi {so}: {dong_cuoi_vet(ma)}')
-        print(f'   Gia thuyet: {gia_thuyet}')
-        exec(xac_nhan, {})
+    LOI = [loi_1, loi_2, loi_3, loi_4, loi_5]
+    THI_NGHIEM = [tn_1, tn_2, tn_3, tn_4, tn_5]
+    for so in range(5):
+        print(f'Loi {so + 1}: {dong_cuoi_vet(LOI[so])}')
+        print('   Thi nghiem:', end=' ')
+        THI_NGHIEM[so]()

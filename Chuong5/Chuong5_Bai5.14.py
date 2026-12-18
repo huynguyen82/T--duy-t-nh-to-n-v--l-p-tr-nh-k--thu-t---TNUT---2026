@@ -96,8 +96,6 @@ def in_bao_cao(du_lieu, nhat_ky, nguong):
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
     du_lieu, nhat_ky = doc_tep(os.path.join('du_lieu', 'do_nhiet.csv'))
     in_bao_cao(du_lieu, nhat_ky, nguong=85.0)
     nam_dau = [v for _, v in du_lieu[:5]]

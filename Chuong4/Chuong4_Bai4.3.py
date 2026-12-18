@@ -12,7 +12,7 @@ def nhan_mac_dinh(a, b=1):
 def nhan_args(*cac_so):
     """Gia thiet: co 1 hoac 2 doi so, deu la so.
        Tra ve: tich cac doi so. Gay ra TypeError neu so doi so khac 1, 2."""
-    if not 1 <= len(cac_so) <= 2:
+    if len(cac_so) < 1 or len(cac_so) > 2:
         raise TypeError('nhan can 1 hoac 2 doi so')
     tich = 1
     for x in cac_so:
@@ -20,6 +20,7 @@ def nhan_args(*cac_so):
     return tich
 
 
-if __name__ == '__main__':
-    for vao in [(3,), (3, 4), (3, 1), (0, 5)]:
-        print(f'nhan{vao} =', nhan_mac_dinh(*vao), nhan_args(*vao))
+print('nhan(3)    =', nhan_mac_dinh(3), nhan_args(3))
+print('nhan(3, 4) =', nhan_mac_dinh(3, 4), nhan_args(3, 4))
+print('nhan(3, 1) =', nhan_mac_dinh(3, 1), nhan_args(3, 1))
+print('nhan(0, 5) =', nhan_mac_dinh(0, 5), nhan_args(0, 5))

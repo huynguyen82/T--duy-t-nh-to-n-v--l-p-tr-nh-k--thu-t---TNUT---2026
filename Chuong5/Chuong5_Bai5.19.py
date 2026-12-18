@@ -2,7 +2,7 @@
 JSON; thieu tham so -> mac dinh + canh bao.
 
 Dau vao : du_lieu/do_nhiet.csv, du_lieu/cau_hinh.json
-Chay    : python Chuong5_Bai5.19.py [tep_cau_hinh.json]
+Chay    : python Chuong5_Bai5.19.py   (Enter de dung tep cau hinh mac dinh)
 """
 
 
@@ -104,7 +104,8 @@ MAC_DINH = {'nguong': 85.0, 'pham_vi_hop_le': [-40.0, 200.0],
 def doc_cau_hinh(ten_tep):
     """Tra ve (cau_hinh, canh_bao): cau_hinh du 4 khoa cua MAC_DINH;
        canh_bao la danh sach chuoi. Khong in, khong gay loi khi tep thieu."""
-    cau_hinh, canh_bao = dict(MAC_DINH), []
+    cau_hinh = MAC_DINH.copy()           # ban sao: khong sua MAC_DINH
+    canh_bao = []
     if not os.path.exists(ten_tep):
         canh_bao.append(f'Khong tim thay {ten_tep}: dung toan bo gia tri mac dinh')
         return cau_hinh, canh_bao
@@ -114,10 +115,10 @@ def doc_cau_hinh(ten_tep):
         if khoa in doc_duoc:
             cau_hinh[khoa] = doc_duoc[khoa]
         else:
-            canh_bao.append(f'Thieu "{khoa}": dung mac dinh {gia_tri_md!r}')
-    if str(cau_hinh['don_vi_chuan']).upper() not in ('C', 'F', 'K'):
-        canh_bao.append(f'don_vi_chuan {cau_hinh["don_vi_chuan"]!r} khong hop le:'
-                        f' dung {MAC_DINH["don_vi_chuan"]!r}')
+            canh_bao.append(f'Thieu "{khoa}": dung mac dinh {gia_tri_md}')
+    if str(cau_hinh['don_vi_chuan']).upper() not in ['C', 'F', 'K']:
+        canh_bao.append(f'don_vi_chuan "{cau_hinh["don_vi_chuan"]}" khong hop le:'
+                        f' dung "{MAC_DINH["don_vi_chuan"]}"')
         cau_hinh['don_vi_chuan'] = MAC_DINH['don_vi_chuan']
     return cau_hinh, canh_bao
 
@@ -137,15 +138,15 @@ def xu_ly(tep_so_lieu, tep_cau_hinh):
     ch, canh_bao = doc_cau_hinh(tep_cau_hinh)
     du_lieu, nhat_ky = doc_tep(tep_so_lieu, tuple(ch['pham_vi_hop_le']),
                                ch['phan_cach'])
-    gt = [v for _, v in du_lieu]
+    gt = [gia_tri for thoi_diem, gia_tri in du_lieu]
     dv = ch['don_vi_chuan'].upper()
     ket_qua = {'nguong_C': ch['nguong'], 'don_vi': dv,
                'hop_le': len(gt), 'bi_loai': len(nhat_ky),
-               'vuot_nguong': sum(1 for v in gt if v > ch['nguong'])}
-    if gt:
-        ket_qua.update(nho_nhat=round(tu_do_c(min(gt), dv), 2),
-                       lon_nhat=round(tu_do_c(max(gt), dv), 2),
-                       trung_binh=round(tu_do_c(sum(gt) / len(gt), dv), 2))
+               'vuot_nguong': len([x for x in gt if x > ch['nguong']])}
+    if len(gt) > 0:
+        ket_qua['nho_nhat'] = round(tu_do_c(min(gt), dv), 2)
+        ket_qua['lon_nhat'] = round(tu_do_c(max(gt), dv), 2)
+        ket_qua['trung_binh'] = round(tu_do_c(sum(gt) / len(gt), dv), 2)
     return ket_qua, canh_bao
 
 
@@ -157,8 +158,7 @@ def in_ket_qua(tep_so_lieu, tep_cau_hinh):
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-    import sys
-    tep_ch = sys.argv[1] if len(sys.argv) > 1 else os.path.join('du_lieu', 'cau_hinh.json')
+    tep_ch = input('Tep cau hinh (Enter = du_lieu/cau_hinh.json): ').strip()
+    if tep_ch == '':
+        tep_ch = os.path.join('du_lieu', 'cau_hinh.json')
     in_ket_qua(os.path.join('du_lieu', 'do_nhiet.csv'), tep_ch)

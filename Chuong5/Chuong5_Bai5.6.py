@@ -20,19 +20,11 @@ def he_so(nhiet_do, bang=BANG_HE_SO):
     return None
 
 
-def hoi(loi_nhac):
-    """Doc mot dong tu ban phim; tra ve '' neu khong con du lieu vao."""
-    try:
-        return input(loi_nhac).strip()
-    except EOFError:
-        return ''
-
-
 if __name__ == '__main__':
     for t in (25, 40, 32, 27.5, 20, 45):
         print(t, '->', he_so(t))
     while True:
-        s = hoi('Nhiet do moi truong (Enter de thoat): ')
+        s = input('Nhiet do moi truong (Enter de thoat): ').strip()
         if s == '':
             break
         print('He so:', he_so(float(s)))

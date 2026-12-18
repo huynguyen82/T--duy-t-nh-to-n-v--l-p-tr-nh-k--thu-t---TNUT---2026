@@ -13,11 +13,13 @@ BANG_HE_SO = {'Cu': 0.0175, 'Al': 0.028}       # dien tro suat, ohm.mm2/m
 
 # --- 1. danh sach rong
 def trung_binh_none(ds):
-    return sum(ds) / len(ds) if ds else None
+    if len(ds) == 0:
+        return None
+    return sum(ds) / len(ds)
 
 
 def trung_binh_loi(ds):
-    if not ds:
+    if len(ds) == 0:
         raise ValueError('Danh sach rong, khong co trung binh')
     return sum(ds) / len(ds)
 
@@ -29,21 +31,22 @@ def tra_he_so_none(ma):
 
 def tra_he_so_loi(ma):
     if ma not in BANG_HE_SO:
-        raise KeyError(f'Khong co vat lieu {ma!r}')
+        raise KeyError(f'Khong co vat lieu "{ma}"')
     return BANG_HE_SO[ma]
 
 
 # --- 3. tham so sai kieu
 def cong_suat_3pha_none(u, i, cos):
-    if not all(isinstance(x, (int, float)) for x in (u, i, cos)):
-        return None
+    for x in [u, i, cos]:
+        if type(x) != int and type(x) != float:
+            return None
     return math.sqrt(3) * u * i * cos / 1000
 
 
 def cong_suat_3pha_loi(u, i, cos):
-    for ten, x in (('u', u), ('i', i), ('cos', cos)):
-        if not isinstance(x, (int, float)):
-            raise TypeError(f'{ten} phai la so, nhan {type(x).__name__}')
+    for ten, x in [['u', u], ['i', i], ['cos', cos]]:
+        if type(x) != int and type(x) != float:
+            raise TypeError(f'{ten} phai la so, nhan {type(x)}')
     return math.sqrt(3) * u * i * cos / 1000
 
 

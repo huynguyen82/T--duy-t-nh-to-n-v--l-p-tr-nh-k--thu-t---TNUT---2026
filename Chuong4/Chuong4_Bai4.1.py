@@ -30,8 +30,7 @@ def tim_nghiem(x, bac, epsilon):
     return ans
 
 
-if __name__ == '__main__':
-    tong = (tim_nghiem(25, 2, 0.001) + tim_nghiem(-8, 3, 0.001)
-            + tim_nghiem(16, 4, 0.001))
-    print('Tong:', tong)
-    print('tim_nghiem(-8, 2, 0.001) =', tim_nghiem(-8, 2, 0.001))
+tong = (tim_nghiem(25, 2, 0.001) + tim_nghiem(-8, 3, 0.001)
+        + tim_nghiem(16, 4, 0.001))
+print('Tong:', tong)
+print('tim_nghiem(-8, 2, 0.001) =', tim_nghiem(-8, 2, 0.001))

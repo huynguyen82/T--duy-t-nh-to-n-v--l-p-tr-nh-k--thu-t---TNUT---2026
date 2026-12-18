@@ -89,27 +89,35 @@ def thong_ke(du_lieu):
         gt = [bg[ten] for bg in du_lieu]
         kq[ten] = {'nho_nhat': min(gt), 'lon_nhat': max(gt),
                    'trung_binh': round(sum(gt) / len(gt), 3),
-                   'vuot_nguong': sum(1 for x in gt if x > NGUONG[ten]),
+                   'vuot_nguong': len([x for x in gt if x > NGUONG[ten]]),
                    'nguong': NGUONG[ten], 'don_vi': DON_VI[ten]}
     return kq
 
 
 def ghi_ket_qua(thu_muc, du_lieu, nhat_ky, tk):
-    """Hieu ung phu: ghi so_lieu_sach.csv, nhat_ky_loi.csv, thong_ke.json
+    """Gia thiet: thu_muc da ton tai.
+       Hieu ung phu: ghi so_lieu_sach.csv, nhat_ky_loi.csv, thong_ke.json
        vao thu_muc (ghi de neu da co). Tra ve danh sach duong dan."""
-    os.makedirs(thu_muc, exist_ok=True)
-    tep = [os.path.join(thu_muc, t) for t in
-           ('so_lieu_sach.csv', 'nhat_ky_loi.csv', 'thong_ke.json')]
+    tep = [os.path.join(thu_muc, 'so_lieu_sach.csv'),
+           os.path.join(thu_muc, 'nhat_ky_loi.csv'),
+           os.path.join(thu_muc, 'thong_ke.json')]
     with open(tep[0], 'w', encoding='utf-8', newline='') as f:
-        ghi = csv.writer(f, delimiter=';', lineterminator='\n')
-        ghi.writerow(['thoi_diem', *TRUONG_SO, 'trang_thai'])
+        ghi = csv.DictWriter(f, delimiter=';', lineterminator='\n',
+                             fieldnames=['thoi_diem', 'nhiet_do', 'dong_dien',
+                                         'do_rung', 'trang_thai'])
+        ghi.writeheader()
         for bg in du_lieu:
-            ghi.writerow([bg['thoi_diem'], *(bg[t] for t in TRUONG_SO),
-                          phan_loai(bg['nhiet_do'], bg['dong_dien'], bg['do_rung'])])
+            dong = bg.copy()                 # khong sua ban ghi goc
+            dong['trang_thai'] = phan_loai(bg['nhiet_do'], bg['dong_dien'],
+                                           bg['do_rung'])
+            ghi.writerow(dong)
     with open(tep[1], 'w', encoding='utf-8', newline='') as f:
-        ghi = csv.writer(f, delimiter=';', lineterminator='\n')
-        ghi.writerow(['so_dong', 'ly_do', 'noi_dung'])
-        ghi.writerows((s, ld, nd) for s, nd, ld in nhat_ky)
+        ghi = csv.DictWriter(f, delimiter=';', lineterminator='\n',
+                             fieldnames=['so_dong', 'ly_do', 'noi_dung'])
+        ghi.writeheader()
+        for so_dong, noi_dung, ly_do in nhat_ky:
+            ghi.writerow({'so_dong': so_dong, 'ly_do': ly_do,
+                          'noi_dung': noi_dung})
     with open(tep[2], 'w', encoding='utf-8') as f:
         json.dump({'so_dong_hop_le': len(du_lieu), 'so_dong_bi_loai': len(nhat_ky),
                    'thong_ke': tk}, f, ensure_ascii=False, indent=2)
@@ -119,28 +127,27 @@ def ghi_ket_qua(thu_muc, du_lieu, nhat_ky, tk):
 def ve_do_thi(du_lieu, ten_tep_anh):
     """Hieu ung phu: ve 3 do thi (T, I, V theo thoi gian) co duong nguong,
        nhan truc co don vi; luu ra ten_tep_anh. Tra ve doi tuong Figure."""
-    import matplotlib
     import matplotlib.pyplot as plt
-    gio = [bg['thoi_diem'][-5:] for bg in du_lieu]          # 'HH:MM'
+    phut = []                       # so phut ke tu 08:00, tu chuoi 'HH:MM'
+    for bg in du_lieu:
+        hh_mm = bg['thoi_diem'][-5:]
+        phut.append(int(hh_mm[:2]) * 60 + int(hh_mm[3:]) - 8 * 60)
     hinh, truc = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
     for ax, ten in zip(truc, TRUONG_SO):
-        ax.plot(gio, [bg[ten] for bg in du_lieu], 'o-', label=ten)
+        ax.plot(phut, [bg[ten] for bg in du_lieu], 'o-', label=ten)
         ax.axhline(NGUONG[ten], color='red', linestyle='--',
                    label=f'nguong {NGUONG[ten]:g} {DON_VI[ten]}')
         ax.set_ylabel(f'{ten} ({DON_VI[ten]})')
         ax.grid(True, alpha=0.3)
         ax.legend(loc='upper left')
-    truc[-1].set_xlabel('Thoi diem (HH:MM), ngay 20/11/2026')
-    truc[-1].tick_params(axis='x', rotation=45)
-    hinh.suptitle('Dong co DC-01 - so lieu da lam sach')
+    truc[-1].set_xlabel('Thoi gian ke tu 08:00 (phut), ngay 20/11/2026')
+    truc[0].set_title('Dong co DC-01 - so lieu da lam sach')
     hinh.tight_layout()
     hinh.savefig(ten_tep_anh, dpi=120)
     return hinh
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
     du_lieu, nhat_ky = doc_so_lieu(os.path.join('du_lieu', 'dong_co_DC01.csv'))
     print('Hop le:', len(du_lieu), '| bi loai:', len(nhat_ky))
     for so_dong, noi_dung, ly_do in nhat_ky:

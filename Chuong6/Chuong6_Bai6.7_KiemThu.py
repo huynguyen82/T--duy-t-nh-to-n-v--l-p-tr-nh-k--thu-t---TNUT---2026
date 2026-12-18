@@ -4,26 +4,12 @@ Chay    : python Chuong6_Bai6.7_KiemThu.py
 """
 
 
-import importlib.util
-import os
-
-
-def nap_module(ten_tep, ten_module='chuong_trinh'):
-    """Nap mot tep .py cung thu muc theo duong dan (ten tep co dau cham)."""
-    thu_muc = os.path.dirname(os.path.abspath(__file__)) \
-        if '__file__' in globals() else os.getcwd()
-    spec = importlib.util.spec_from_file_location(
-        ten_module, os.path.join(thu_muc, ten_tep))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 import contextlib
 import io
+import os
 
-goc = nap_module('san_loi_ban_goc.py', 'ban_goc')
-sua = nap_module('Chuong6_Bai6.7.py', 'ban_sua')
+import san_loi_ban_goc as goc
+import san_loi_da_sua as sua
 
 
 import math
@@ -76,71 +62,60 @@ def tong_ket():
     return _dem['hong']
 
 
-def goi(ham, *doi_so):
+def goi(ham, doi_so):
     try:
-        return ham(*doi_so)
+        return ham(doi_so)
     except Exception as e:
         return f'LOI: {type(e).__name__}'
 
 
 def ghi_tep(ten, noi_dung):
-    os.makedirs('du_lieu', exist_ok=True)
     duong = os.path.join('du_lieu', ten)
     with open(duong, 'w', encoding='utf-8') as f:
         f.write(noi_dung)
     return duong
 
 
-def dau_ra_cua_chay(m, duong):
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
+def dong_cuoi_in_ra(m, duong):
+    """Goi m.chay(duong); tra ve dong cuoi cung ma ham in ra man hinh."""
+    bo_dem = io.StringIO()
+    with contextlib.redirect_stdout(bo_dem):
         kq = goi(m.chay, duong)
-    if isinstance(kq, str):
+    if type(kq) == str:                   # chay gay ngoai le
         return kq
-    return buf.getvalue().strip().splitlines()[-1]
+    return bo_dem.getvalue().strip().split('\n')[-1]
 
 
 def bo_kiem_thu(m):
-    """Chay toan bo ca tren module m; tra ve danh sach mo ta cac ca HONG."""
+    """Chay toan bo ca tren module m; tra ve so ca HONG."""
     dat_lai()
-    hong_truoc = []
-
-    def ca(mo_ta, thuc_te, mong_doi):
-        truoc = _dem['hong']
-        kiem_tra(mo_ta, thuc_te, mong_doi)
-        if _dem['hong'] > truoc:
-            hong_truoc.append(mo_ta)
-
     print('doc_du_lieu:')
-    ca('tep 3 so', goi(m.doc_du_lieu, ghi_tep('a.txt', '1.0\n2.0\n3.0\n')),
-       [1.0, 2.0, 3.0])
-    ca('dong trong o cuoi (loi 1)',
-       goi(m.doc_du_lieu, ghi_tep('b.txt', '1.0\n2.0\n\n')), [1.0, 2.0])
-    ca('dong hong "LOI" bi bo qua (loi 1)',
-       goi(m.doc_du_lieu, ghi_tep('c.txt', '1.0\nLOI\n3.0\n')), [1.0, 3.0])
+    kiem_tra('tep 3 so', goi(m.doc_du_lieu, ghi_tep('a.txt', '1.0\n2.0\n3.0\n')),
+             [1.0, 2.0, 3.0])
+    kiem_tra('dong trong o cuoi (loi 1)',
+             goi(m.doc_du_lieu, ghi_tep('b.txt', '1.0\n2.0\n\n')), [1.0, 2.0])
+    kiem_tra('dong hong "LOI" bi bo qua (loi 1)',
+             goi(m.doc_du_lieu, ghi_tep('c.txt', '1.0\nLOI\n3.0\n')), [1.0, 3.0])
     print('thong_ke:')
-    ca('[10, 1, 1] -> (4.0, 10.0) (loi 2)', goi(m.thong_ke, [10.0, 1.0, 1.0]),
-       (4.0, 10.0))
-    ca('[-4, -9] -> lon nhat -4 (loi 3)', goi(m.thong_ke, [-4.0, -9.0]),
-       (-6.5, -4.0))
-    ca('[] -> (None, None) (loi 4)', goi(m.thong_ke, []), (None, None))
-    ca('BIEN mot phan tu [5]', goi(m.thong_ke, [5.0]), (5.0, 5.0))
+    kiem_tra('[10, 1, 1] -> (4.0, 10.0) (loi 2)', goi(m.thong_ke, [10.0, 1.0, 1.0]),
+             (4.0, 10.0))
+    kiem_tra('[-4, -9] -> lon nhat -4 (loi 3)', goi(m.thong_ke, [-4.0, -9.0]),
+             (-6.5, -4.0))
+    kiem_tra('[] -> (None, None) (loi 4)', goi(m.thong_ke, []), (None, None))
+    kiem_tra('BIEN mot phan tu [5]', goi(m.thong_ke, [5.0]), (5.0, 5.0))
     print('phan_loai:')
-    ca('85.1 -> VUOT', goi(m.phan_loai, 85.1), 'VUOT')
-    ca('BIEN 85 -> DUNG NGUONG', goi(m.phan_loai, 85.0), 'DUNG NGUONG')
-    ca('84.9 -> OK', goi(m.phan_loai, 84.9), 'OK')
+    kiem_tra('85.1 -> VUOT', goi(m.phan_loai, 85.1), 'VUOT')
+    kiem_tra('BIEN 85 -> DUNG NGUONG', goi(m.phan_loai, 85.0), 'DUNG NGUONG')
+    kiem_tra('84.9 -> OK', goi(m.phan_loai, 84.9), 'OK')
     print('chay:')
-    ca('[90, 91, 80] -> con lai 1 (loi 5)',
-       dau_ra_cua_chay(m, ghi_tep('d.txt', '90.0\n91.0\n80.0\n')), 'Con lai: 1')
-    ca('[80, 90] -> con lai 1',
-       dau_ra_cua_chay(m, ghi_tep('e.txt', '80.0\n90.0\n')), 'Con lai: 1')
-    tong_ket()
-    return hong_truoc
+    kiem_tra('[90, 91, 80] -> con lai 1 (loi 5)',
+             dong_cuoi_in_ra(m, ghi_tep('d.txt', '90.0\n91.0\n80.0\n')), 'Con lai: 1')
+    kiem_tra('[80, 90] -> con lai 1',
+             dong_cuoi_in_ra(m, ghi_tep('e.txt', '80.0\n90.0\n')), 'Con lai: 1')
+    return tong_ket()
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
     print('=== Ban goc ===')
     bo_kiem_thu(goc)
     print('=== Ban da sua ===')

@@ -35,46 +35,44 @@ def mm2_sang_m2(mm2):
     return mm2 * M2_MOT_MM2
 
 
-_ket_qua = {'dat': 0, 'hong': 0}
+dem_ca = [0, 0]                 # [so ca DAT, so ca HONG]
 
 
 def kiem_tra(mo_ta, thuc_te, mong_doi):
-    """Hieu ung phu: in DAT/HONG cho mot ca kiem thu va cap nhat bo dem."""
+    """In DAT/HONG cho mot ca kiem thu (khuon mau muc 4.6.3)."""
     if thuc_te == mong_doi:
-        _ket_qua['dat'] += 1
-        print(f'  DAT  | {mo_ta}')
+        dem_ca[0] = dem_ca[0] + 1
+        print(f'DAT  : {mo_ta}')
     else:
-        _ket_qua['hong'] += 1
-        print(f'  HONG | {mo_ta}: nhan {thuc_te!r}, cho doi {mong_doi!r}')
+        dem_ca[1] = dem_ca[1] + 1
+        print(f'HONG : {mo_ta} -> nhan {thuc_te}, cho doi {mong_doi}')
 
 
 def tong_ket():
-    """In tong so ca dat / hong va tra ve so ca hong."""
-    print(f"Tong ket: {_ket_qua['dat']} dat, {_ket_qua['hong']} hong.")
-    return _ket_qua['hong']
-
-
-def gan(a, b):
-    return math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-12)
+    """In tong so ca dat / hong; tra ve so ca hong."""
+    print(f'Tong ket: {dem_ca[0]} dat, {dem_ca[1]} hong.')
+    return dem_ca[1]
 
 
 def chay_kiem_thu():
     """Moi ham: mot ca thong thuong, mot ca gia tri 0. Tra ve so ca hong."""
-    _ket_qua['dat'] = _ket_qua['hong'] = 0
+    dem_ca[0] = dem_ca[1] = 0
     kiem_tra('do_c_sang_f(100) = 212', do_c_sang_f(100), 212.0)
     kiem_tra('do_c_sang_f(0) = 32', do_c_sang_f(0), 32.0)
     kiem_tra('do_f_sang_c(212) = 100', do_f_sang_c(212), 100.0)
-    kiem_tra('do_f_sang_c(0) ~ -17.78', gan(do_f_sang_c(0), -160 / 9), True)
+    kiem_tra('do_f_sang_c(0) ~ -17.78',
+             math.isclose(do_f_sang_c(0), -160 / 9), True)
     kiem_tra('F->C(C->F(37.5)) ~ 37.5 (isclose)',
              math.isclose(do_f_sang_c(do_c_sang_f(37.5)), 37.5), True)
-    kiem_tra('kw_sang_hp(0.7457) ~ 1.0', gan(kw_sang_hp(0.7457), 1.0), True)
+    kiem_tra('kw_sang_hp(0.7457) ~ 1.0',
+             math.isclose(kw_sang_hp(0.7457), 1.0, rel_tol=1e-6), True)
     kiem_tra('kw_sang_hp(0) = 0', kw_sang_hp(0), 0.0)
     kiem_tra('hp_sang_kw(1) = 0.745699872', hp_sang_kw(1), KW_MOT_HP)
     kiem_tra('hp_sang_kw(0) = 0', hp_sang_kw(0), 0.0)
-    kiem_tra('mm2_sang_m2(2.5) = 2.5e-6', gan(mm2_sang_m2(2.5), 2.5e-6), True)
+    kiem_tra('mm2_sang_m2(2.5) = 2.5e-6',
+             math.isclose(mm2_sang_m2(2.5), 2.5e-6), True)
     kiem_tra('mm2_sang_m2(0) = 0', mm2_sang_m2(0), 0.0)
     return tong_ket()
 
 
-if __name__ == '__main__':
-    chay_kiem_thu()
+so_ca_hong = chay_kiem_thu()

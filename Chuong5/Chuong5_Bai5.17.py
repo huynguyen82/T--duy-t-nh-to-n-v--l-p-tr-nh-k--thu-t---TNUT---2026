@@ -2,7 +2,8 @@
 khong ghi de tep da co (os.path.exists + che do 'x').
 
 Dau vao : du_lieu/do_nhiet.csv
-Dau ra  : du_lieu/ket_qua_5_17/ (chay lan hai se bao loi, khong ghi de)
+Dau ra  : du_lieu/ket_qua_5_17/ (thu muc phai co san; chay lan hai se bao
+          loi, khong ghi de)
 Chay    : python Chuong5_Bai5.17.py
 """
 
@@ -111,18 +112,18 @@ def tom_tat(du_lieu, nhat_ky, nguong, tep_nguon):
         'nho_nhat': round(min(gt), 2) if gt else None,
         'lon_nhat': round(max(gt), 2) if gt else None,
         'trung_binh': round(sum(gt) / len(gt), 2) if gt else None,
-        'so_lan_vuot_nguong': sum(1 for v in gt if v > nguong),
+        'so_lan_vuot_nguong': len([x for x in gt if x > nguong]),
     }
 
 
 def ghi_ba_tep(thu_muc, du_lieu, nhat_ky, nguong, tep_nguon):
-    """Hieu ung phu: tao 3 tep TEN_TEP_RA trong thu_muc.
+    """Gia thiet: thu_muc da ton tai.
+       Hieu ung phu: tao 3 tep TEN_TEP_RA trong thu_muc.
        Gay ra FileExistsError (va KHONG ghi tep nao) neu bat ky tep nao
        trong ba tep da ton tai."""
-    os.makedirs(thu_muc, exist_ok=True)
     duong = [os.path.join(thu_muc, ten) for ten in TEN_TEP_RA]
     da_co = [d for d in duong if os.path.exists(d)]
-    if da_co:
+    if len(da_co) > 0:
         raise FileExistsError('Tep da ton tai, khong ghi de: ' + ', '.join(da_co))
     with open(duong[0], 'x', encoding='utf-8', newline='') as f:
         f.write('thoi_diem;nhiet_do;trang_thai\n')
@@ -151,7 +152,5 @@ def chay(tep_nguon, thu_muc):
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
     chay(os.path.join('du_lieu', 'do_nhiet.csv'),
          os.path.join('du_lieu', 'ket_qua_5_17'))

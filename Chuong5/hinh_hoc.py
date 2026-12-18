@@ -6,33 +6,34 @@ dai); ban kinh hoac chieu cao am -> gay ra ValueError.
 import math
 
 
-def _kiem_tra(**kich_thuoc):
-    for ten, gia_tri in kich_thuoc.items():
-        if gia_tri < 0:
-            raise ValueError(f'{ten} khong duoc am: {gia_tri}')
+def _kiem_tra(ten, gia_tri):
+    """Gay ra ValueError neu gia_tri < 0."""
+    if gia_tri < 0:
+        raise ValueError(f'{ten} khong duoc am: {gia_tri}')
 
 
 def dien_tich_tron(r):
     """Gia thiet: r >= 0. Tra ve pi * r**2. ValueError neu r < 0."""
-    _kiem_tra(ban_kinh=r)
+    _kiem_tra('ban_kinh', r)
     return math.pi * r ** 2
 
 
 def chu_vi_tron(r):
     """Gia thiet: r >= 0. Tra ve 2 * pi * r. ValueError neu r < 0."""
-    _kiem_tra(ban_kinh=r)
+    _kiem_tra('ban_kinh', r)
     return 2 * math.pi * r
 
 
 def the_tich_cau(r):
     """Gia thiet: r >= 0. Tra ve 4/3 * pi * r**3. ValueError neu r < 0."""
-    _kiem_tra(ban_kinh=r)
+    _kiem_tra('ban_kinh', r)
     return 4 / 3 * math.pi * r ** 3
 
 
 def the_tich_tru(r, h):
     """Gia thiet: r >= 0, h >= 0. Tra ve pi * r**2 * h. ValueError neu am."""
-    _kiem_tra(ban_kinh=r, chieu_cao=h)
+    _kiem_tra('ban_kinh', r)
+    _kiem_tra('chieu_cao', h)
     return math.pi * r ** 2 * h
 
 

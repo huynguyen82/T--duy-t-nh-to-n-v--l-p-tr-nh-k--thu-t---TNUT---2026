@@ -93,6 +93,5 @@ def bao_cao(ten_tep):
 
 
 if __name__ == '__main__':
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-
-    print('\n'.join(bao_cao(os.path.join('du_lieu', 'may_bom_B12.csv'))))
+    for dong in bao_cao(os.path.join('du_lieu', 'may_bom_B12.csv')):
+        print(dong)

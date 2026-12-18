@@ -77,16 +77,19 @@ def tong_ket():
     return _dem['hong']
 
 
-CA = [('a2b3c', 5), ('', 0), ('abc', 0), ('123', 6), ('-12', 3),
-      ('7', 7), ('1 0 9', 10)]
+CA = [['a2b3c', 5], ['', 0], ['abc', 0], ['123', 6], ['-12', 3],
+      ['7', 7], ['1 0 9', 10]]
 
 
 def chay_kiem_thu():
     dat_lai()
-    for ham in (tong_chu_so, tong_chu_so_isdigit):
-        for s, mong_doi in CA:
-            kiem_tra(f'{ham.__name__}({s!r})', ham(s), mong_doi)
-        kiem_tra_gay_loi(f'{ham.__name__}(123) gay TypeError', ham, TypeError, 123)
+    for s, mong_doi in CA:
+        kiem_tra(f"tong_chu_so('{s}')", tong_chu_so(s), mong_doi)
+    kiem_tra_gay_loi('tong_chu_so(123) gay TypeError', tong_chu_so, TypeError, 123)
+    for s, mong_doi in CA:
+        kiem_tra(f"tong_chu_so_isdigit('{s}')", tong_chu_so_isdigit(s), mong_doi)
+    kiem_tra_gay_loi('tong_chu_so_isdigit(123) gay TypeError',
+                     tong_chu_so_isdigit, TypeError, 123)
     return tong_ket()
 
 

@@ -17,11 +17,18 @@ def dem_ky_tu(s):
 def bang_tan_so(dem):
     """Tra ve danh sach dong bang, sap theo so lan giam dan, bang nhau thi
        theo ky tu tang dan."""
-    thu_tu = sorted(dem.items(), key=lambda cap: (-cap[1], cap[0]))
-    return [f'{repr(k):>5} | {n:>3}' for k, n in thu_tu]
+    cap = []
+    for ky_tu, so_lan in dem.items():
+        cap.append([-so_lan, ky_tu])      # so am: sap tang = so lan giam
+    cap.sort()
+    dong = []
+    for am_so_lan, ky_tu in cap:
+        dong.append(f"'{ky_tu}'".rjust(5) + f' | {-am_so_lan:>3}')
+    return dong
 
 
 if __name__ == '__main__':
-    for s in ('abca', '', 'aaa'):
-        print(repr(s), '->', dem_ky_tu(s))
-    print('\n'.join(bang_tan_so(dem_ky_tu('dong co dien ba pha'))))
+    for s in ['abca', '', 'aaa']:
+        print(f"'{s}' ->", dem_ky_tu(s))
+    for dong in bang_tan_so(dem_ky_tu('dong co dien ba pha')):
+        print(dong)

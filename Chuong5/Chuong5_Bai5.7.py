@@ -11,9 +11,13 @@ def thong_ke_nhom(cac_phep_do):
        Hieu ung phu: khong co."""
     nhom = {}
     for ma, gia_tri in cac_phep_do:
-        nhom.setdefault(ma, []).append(gia_tri)
-    return {ma: (len(ds), round(sum(ds) / len(ds), 2), max(ds))
-            for ma, ds in nhom.items()}
+        if ma not in nhom:
+            nhom[ma] = []
+        nhom[ma].append(gia_tri)
+    ket_qua = {}
+    for ma, ds in nhom.items():
+        ket_qua[ma] = (len(ds), round(sum(ds) / len(ds), 2), max(ds))
+    return ket_qua
 
 
 if __name__ == '__main__':
